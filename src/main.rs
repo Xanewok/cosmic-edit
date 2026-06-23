@@ -1844,6 +1844,8 @@ impl Application for App {
                             {
                                 let mut font_system = font_system().write().unwrap();
                                 font_system.raw().db_mut().set_monospace_family(font_name);
+                                // Cache keys on text+attrs, not the resolved family; without this it serves the old font.
+                                let _ = std::mem::take(&mut font_system.raw().shape_run_cache);
                             }
 
                             // Reset line number cache
